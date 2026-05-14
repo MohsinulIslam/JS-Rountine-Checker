@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Learning Tracker</title>
+    <style>
+        :root {
+            --primary: #f7df1e;
+            --dark: #222;
+            --light: #fff;
+            --gray: #f4f4f4;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--gray);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background: var(--light);
+            width: 100%;
+            max-width: 500px;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-top: 8px solid var(--primary);
+        }
+
+        h1 {
+            color: var(--dark);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 2rem;
+        }
+
+        input[type="text"] {
+            flex-grow: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: var(--dark);
+            color: var(--primary);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: var(--light);
+            border-bottom: 1px solid #eee;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: 0.2s;
+        }
+
+        li:last-child {
+            border-bottom: none;
+        }
+
+        .task-text.completed {
+            text-decoration: line-through;
+            color: #888;
+        }
+
+        .delete-btn {
+            background: #ff4444;
+            color: white;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        .checkbox {
+            margin-right: 15px;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>JS Study Routine</h1>
+    
+    <div class="input-group">
+        <input type="text" id="taskInput" placeholder="Add a JS topic (e.g., Arrays, DOM)...">
+        <button onclick="addTask()">Add</button>
+    </div>
+
+    <ul id="taskList">
+        </ul>
+</div>
+
+<script>
+    const taskInput = document.getElementById('taskInput');
+    const taskList = document.getElementById('taskList');
+
+    // Add a new task
+    function addTask() {
+        const text = taskInput.value.trim();
+        if (text === "") return;
+
+        const li = document.createElement('li');
+        li.innerHTML = `
+            <div style="display: flex; align-items: center;">
+                <input type="checkbox" class="checkbox" onchange="toggleTask(this)">
+                <span class="task-text">${text}</span>
+            </div>
+            <button class="delete-btn" onclick="deleteTask(this)">Delete</button>
+        `;
+
+        taskList.appendChild(li);
+        taskInput.value = "";
+    }
+
+    // Mark task as complete
+    function toggleTask(checkbox) {
+        const textSpan = checkbox.nextElementSibling;
+        if (checkbox.checked) {
+            textSpan.classList.add('completed');
+        } else {
+            textSpan.classList.remove('completed');
+        }
+    }
+
+    // Delete task
+    function deleteTask(button) {
+        button.parentElement.remove();
+    }
+
+    // Allow "Enter" key to add task
+    taskInput.addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            addTask();
+        }
+    });
+</script>
+
+</body>
+</html>
